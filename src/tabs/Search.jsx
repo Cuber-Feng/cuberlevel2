@@ -6,6 +6,7 @@ import { useSearchParams } from "react-router-dom";
 import csvUrl from "../assets/data/event_rank_summary.csv?url";
 import CubeIcon from "../components/CubeIcon.jsx";
 import Aggregate from "../components/Aggregate.jsx";
+import PrTable from "../components/PrTable.jsx";
 
 export default function Search() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -86,7 +87,7 @@ export default function Search() {
     localStorage.setItem('savedInputValue', val);
     if (val.length >= 10) {
       handleSearchVal(val);
-      setSearchParams({wcaId: val.toUpperCase()});
+      setSearchParams({ wcaId: val.toUpperCase() });
     }
   };
 
@@ -96,7 +97,7 @@ export default function Search() {
       console.log(scoreData, pRecords);
       let dis = [];
       Object.entries(pRecords).map(([eventId, data]) => {
-        if (!officialEventIds.includes(eventId)) {setArchiveEvents(true); console.log(`archived event: ${eventId}`)}
+        if (!officialEventIds.includes(eventId)) { setArchiveEvents(true); console.log(`archived event: ${eventId}`) }
         let row = [];
         let s = getScore(eventId, scoreData, data.single.best, data.average ? data.average.best : -1);
         row.push(eventId, s, data.single.country_rank, data.single.continent_rank, data.single.world_rank, data.single.best);
@@ -140,104 +141,11 @@ export default function Search() {
               </div>
             </div>
           </div>
-          <Aggregate displayContents = {displayContents}/>
+          <Aggregate arg={displayContents} />
           <h2>Personal Records</h2>
-          <div className="personal-records table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th className="event-name">Event</th>
-                  <th className='event-score'>Score</th>
-                  <th className="event-data">NR</th>
-                  <th className="event-data">CR</th>
-                  <th className="event-data">WR</th>
-                  <th className="event-data">Single</th>
-                  <th className="event-data">Average</th>
-                  <th className="event-data">WR</th>
-                  <th className="event-data">CR</th>
-                  <th className="event-data">NR</th>
-                </tr>
-              </thead>
-              <tbody>
-                {displayContents.map((row) => {
-                  const event_id = row[0]; // First element used as key
-                  if (officialEventIds.includes(event_id)) {
-                    return (
-                      <tr key={event_id}>
-                        {row.map((cell, colIndex) =>
-                          colIndex === 0 ? (
-                            <td key={colIndex} className="event-name">
-                              <CubeIcon eventId={cell} />
-                            </td>
-                          ) : colIndex === 1 ? ( // the score of this event
-                            <td key={colIndex} className='event-score'>
-                              {cell >= 0 ? (Math.round(cell * 100) / 100).toFixed(2) : 'N/A'}
-                            </td>
-                          ) : colIndex == 5 || colIndex == 6 ? (
-                            <td key={colIndex} className='event-data'>
-                              {formatTime(event_id, cell, colIndex == 6 ? 'average' : 'single')}
-                            </td>
-                          ) : (
-                            <td key={colIndex} className='event-data'>
-                              {cell}
-                            </td>
-                          )
-                        )}
-                      </tr>
-                    );
-                  }
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          {archiveEvents && (<>
+          <PrTable scoreList={displayContents} archived={false} />
           <h2 className="archive-title">Archived Events</h2>
-            <div className="archive-events-table table-container">
-              <table>
-                <thead>
-                  <tr>
-                    <th className="event-name">Event</th>
-                    <th className="event-data">NR</th>
-                    <th className="event-data">CR</th>
-                    <th className="event-data">WR</th>
-                    <th className="event-data">Single</th>
-                    <th className="event-data">Average</th>
-                    <th className="event-data">WR</th>
-                    <th className="event-data">CR</th>
-                    <th className="event-data">NR</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {displayContents.map((row) => {
-                    const event_id = row[0]; // First element used as key
-                    if (!officialEventIds.includes(event_id)) {
-                      return (
-                        <tr key={event_id}>
-                          {row.map((cell, colIndex) =>
-                            colIndex === 0 ? (
-                              <td key={colIndex} className="event-name">
-                                <CubeIcon eventId={cell} />
-                              </td>
-                            ) : colIndex === 1 ? (<></>) : colIndex == 5 || colIndex == 6 ? (
-                              <td key={colIndex} className='event-data'>
-                                {formatTime(event_id, cell, colIndex == 6 ? 'average' : 'single')}
-                              </td>
-                            ) : (
-                              <td key={colIndex} className='event-data'>
-                                {cell}
-                              </td>
-                            )
-                          )}
-                        </tr>
-                      );
-                    }
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </>)
-          }
+          {archiveEvents && (<PrTable scoreList={displayContents} archived={true} />)}
         </div>
       )}
     </div>

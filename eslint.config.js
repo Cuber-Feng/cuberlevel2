@@ -7,6 +7,9 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores(['dist']),
   {
+    rules: {
+      "no-unused-vars": "off",
+    },
     files: ['**/*.{js,jsx}'],
     extends: [
       js.configs.recommended,

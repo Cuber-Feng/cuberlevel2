@@ -1,6 +1,6 @@
 import { officialEventIds, eventKind, myRound } from '../helper/tools.js';
 
-export default function Aggregate({ displayContents: scoreList = null }) {
+export default function Aggregate({ arg: scoreList = null }) {
   let score_all = 0, cnt_attend = 0, cnt_all = officialEventIds.length - 1;//now the fto is in official list, but no comp, so -1
   let kindsum = {}, kindcnt = {}, kindscore = {};
   for (const key of Object.keys(eventKind)) {
