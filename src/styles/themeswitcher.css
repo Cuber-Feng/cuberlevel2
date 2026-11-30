@@ -50,7 +50,7 @@
 
 .theme-option.active svg {
   fill: currentColor;
-  /* fill-rule: evenodd; */
+  stroke-width: 1;
 }
 
 .theme-option:hover {

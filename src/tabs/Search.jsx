@@ -5,6 +5,7 @@ import { idToEventName, codeToFlag, formatTime, getScore, officialEventIds } fro
 import { useSearchParams } from "react-router-dom";
 import csvUrl from "../assets/data/event_rank_summary.csv?url";
 import CubeIcon from "../components/CubeIcon.jsx";
+import Aggregate from "../components/Aggregate.jsx";
 
 export default function Search() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -139,6 +140,8 @@ export default function Search() {
               </div>
             </div>
           </div>
+          <Aggregate displayContents = {displayContents}/>
+          <h2>Personal Records</h2>
           <div className="personal-records table-container">
             <table>
               <thead>
@@ -166,7 +169,7 @@ export default function Search() {
                             <td key={colIndex} className="event-name">
                               <CubeIcon eventId={cell} />
                             </td>
-                          ) : colIndex === 1 ? (
+                          ) : colIndex === 1 ? ( // the score of this event
                             <td key={colIndex} className='event-score'>
                               {cell >= 0 ? (Math.round(cell * 100) / 100).toFixed(2) : 'N/A'}
                             </td>
@@ -188,7 +191,8 @@ export default function Search() {
             </table>
           </div>
 
-          {archiveEvents && (<><h2 className="archive-title">Archived Events</h2>
+          {archiveEvents && (<>
+          <h2 className="archive-title">Archived Events</h2>
             <div className="archive-events-table table-container">
               <table>
                 <thead>

@@ -1,3 +1,7 @@
+export function myRound(num, dec) {
+  return (Math.round(num * 10 ** dec) / 10 ** dec).toFixed(dec);
+}
+
 export function idToEventName(id) {
   const eventNames = {
     '333': '3x3x3 Cube',
@@ -23,24 +27,16 @@ export function idToEventName(id) {
 };
 
 export const officialEventIds = [
-  '333',
-  '222',
-  '444',
-  '555',
-  '666',
-  '777',
-  '333bf',
-  '333fm',
-  '333mbf',
-  '333oh',
-  '444bf',
-  '555bf',
-  'pyram',
-  'minx',
-  'skewb',
-  'sq1',
-  'fto'
+  '333', '222', '444', '555', '666', '777', '333bf', '333fm', '333mbf', '333oh', '444bf', '555bf', 'pyram', 'minx', 'skewb', 'sq1', 'fto'
 ];
+
+export const eventKind = {
+  nxn: ['222', '333', '444', '555', '666', '777'],
+  short: ['222', '333', 'pyram', 'skewb', '333oh', 'clock', 'sq1'],
+  long: ['444', '555', '666', '777', 'minx'],
+  side: ['clock', 'minx', 'pyram', 'skewb', 'sq1', 'fto'],
+  silent: ['333bf', '333mbf', '444bf', '555bf', '333fm']
+};
 
 export function codeToFlag(code) {
   return code.toUpperCase().replace(/./g, (char) =>

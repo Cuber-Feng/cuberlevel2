@@ -103,6 +103,18 @@ table th{
   border-bottom: 3px solid var(--color-primary);
 }
 
+.aggregate-scores>div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+}
+
+.aggregate-scores .entry {
+  padding: 8px;
+  background-color: var(--color-primary-light);
+}
+
 @media (max-width: 646px) {
   .cuber-info {
     flex-direction: column;
