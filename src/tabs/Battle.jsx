@@ -94,11 +94,13 @@ export default function Battle() {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    handleSearchVal(wcaId1, 1); // Trigger search on initial load
-    handleSearchVal(wcaId2, 2); // Trigger search on initial load
+    if (wcaId1 && wcaId2) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      handleSearchVal(wcaId1, 1); // Trigger search on initial load
+      handleSearchVal(wcaId2, 2); // Trigger search on initial load
+    }
   }, []);
-    
+
   // process the data from API format to our scorelist format
   useEffect(() => {
     console.log("process the data from API format to our scorelist format");
