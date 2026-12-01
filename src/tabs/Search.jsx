@@ -1,5 +1,4 @@
 import "../styles/search.css";
-/* eslint-disable no-unused-vars */
 import { useState, useEffect } from 'react';
 import { idToEventName, codeToFlag, formatTime, getScore, officialEventIds } from '../helper/tools.js';
 import { useSearchParams } from "react-router-dom";
@@ -32,18 +31,15 @@ export default function Search() {
   }, []);
 
   const handleSearchVal = async (val) => {
+    setWcaId(val.trim());
+    console.log("handleSearchVal");
     setArchiveEvents(false);
-    // e.preventDefault();
     if (!wcaId.trim()) return;
     setError(null);
     try {
-      const url = `https://www.worldcubeassociation.org/api/v0/persons/${val}`;
+      const url = `https://www.worldcubeassociation.org/api/v0/persons/${val.trim()}`;
       const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error('Competitor not found.');
-      }
-
+      if (!response.ok) throw new Error('Competitor not found.');
       const data = await response.json();
       console.log('get', data);
       setPersonData(data);
@@ -56,32 +52,11 @@ export default function Search() {
   };
 
   const handleSearch = async (e) => {
-    setArchiveEvents(false);
+    // only used when submit the form
+    console.log("handleSearch");
     e.preventDefault();
-    if (!wcaId.trim()) return;
-    setError(null);
-    try {
-      const url = `https://www.worldcubeassociation.org/api/v0/persons/${wcaId}`;
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error('Competitor not found.');
-      }
-      const data = await response.json();
-      console.log('get', data);
-      setPersonData(data);
-      setPRecords(data.personal_records);
-      localStorage.setItem('lastSearchedWcaId', wcaId.toUpperCase());
-    } catch (err) {
-      setError(err.message);
-      setPersonData(null);
-    }
+    handleSearchVal(wcaId);
   };
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    handleSearchVal(wcaId); // Trigger search on initial load
-  }, []);
-
   const handleChange = (val) => {
     setWcaId(val);
     localStorage.setItem('savedInputValue', val);
@@ -92,12 +67,17 @@ export default function Search() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    handleSearchVal(wcaId); // Trigger search on initial load
+  }, []);
+  
+  useEffect(() => {
     if (scoreData.length > 0 && pRecords) {
       console.log("good");
-      console.log(scoreData, pRecords);
+      // console.log(scoreData, pRecords);
       let dis = [];
       Object.entries(pRecords).map(([eventId, data]) => {
-        if (!officialEventIds.includes(eventId)) { setArchiveEvents(true); console.log(`archived event: ${eventId}`) }
+        if (!officialEventIds.includes(eventId)) { setArchiveEvents(true); }
         let row = [];
         let s = getScore(eventId, scoreData, data.single.best, data.average ? data.average.best : -1);
         row.push(eventId, s, data.single.country_rank, data.single.continent_rank, data.single.world_rank, data.single.best);
@@ -109,7 +89,7 @@ export default function Search() {
         dis.push(row);
       });
       dis.sort((a, b) => b[1] - a[1]);
-      console.log(dis);
+      // console.log(dis);
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setDis(dis);
     }

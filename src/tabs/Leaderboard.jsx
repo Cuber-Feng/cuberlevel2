@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+
 import { useEffect, useMemo, useState } from "react";
 import Papa from "papaparse";
 import "../styles/leaderboard.css";

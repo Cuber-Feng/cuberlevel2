@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+
 import { useEffect, useState } from "react";
 import { idToEventName, formatTime, formatLargeNumber } from "../helper/tools.js";
 import csvUrl from "../assets/data/event_rank_summary.csv?url";

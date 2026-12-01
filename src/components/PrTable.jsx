@@ -39,7 +39,7 @@ export default function PrTable({ scoreList = null, archived = false }) {
                         {formatTime(event_id, cell, colIndex == 6 ? 'average' : 'single')}
                       </td>
                     ) : colIndex == 1 && archived ?
-                      (<></>)
+                      null
                       : (
                         <td key={colIndex} className='event-data'>
                           {cell}

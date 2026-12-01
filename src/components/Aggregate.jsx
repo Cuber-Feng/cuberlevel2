@@ -26,7 +26,7 @@ export default function Aggregate({ arg: scoreList = null }) {
       kindscore[key] = kindsum[key] / kindcnt[key];
     }
   }
-  console.log(kindsum, kindcnt, kindscore);
+  // console.log(kindsum, kindcnt, kindscore);
   return (scoreList && (
     <div className="aggregate-scores">
       <h2>Maple Scores</h2>
