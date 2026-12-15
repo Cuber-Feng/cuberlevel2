@@ -53,7 +53,8 @@ input[type="text"]:focus {
   max-width: 100px;
   max-height: 100px;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 30%;
+  corner-shape: squircle;
 }
 
 .other-info {
@@ -93,12 +94,12 @@ table {
   border: none;
 }
 
-table td{
+table td {
   border: none;
   border-bottom: 1px solid var(--color-text);
 }
 
-table th{
+table th {
   border: none;
   border-bottom: 3px solid var(--color-primary);
 }
@@ -113,6 +114,8 @@ table th{
 .aggregate-scores .entry {
   padding: 8px;
   background-color: var(--color-primary-light);
+  border-radius: 10px;
+  corner-shape: squircle;
 }
 
 @media (max-width: 646px) {
